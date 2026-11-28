@@ -16,6 +16,63 @@
   .barre button.actif { background:var(--rouge); color:#fff; border-color:var(--rouge); }
   .barre .sep { width:1px; height:26px; background:#d5dbe1; margin:0 6px; }
   .barre select { font-size:14px; padding:5px; border-radius:6px; border:1px solid #c9d1d9; }
+  .barre .choixCopies { display:flex; align-items:center; gap:4px; position:relative; }
+  .barre .choixCopies select { border:2px solid var(--teal); font-weight:600; color:var(--navy); background:#EEF8F9; cursor:pointer; padding:5px 8px; }
+  .bulle { position:absolute; top:calc(100% + 8px); left:0; z-index:12; background:var(--teal); color:#fff; font-size:13px; padding:7px 10px; border-radius:8px; width:260px; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+  .bulle::before { content:""; position:absolute; top:-7px; left:22px; border:7px solid transparent; border-top:0; border-bottom-color:var(--teal); }
+  .bulle button { margin-left:6px; background:#fff; color:var(--teal); border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-weight:600; }
+  button:disabled, button:disabled:hover { opacity:.45; cursor:not-allowed; }
+  .panneau button.grand.vert:disabled { background:#9aa5b1; }
+  .titreBar { display:flex; align-items:center; justify-content:space-between; }
+  .titreBar button { font-size:12px; padding:3px 8px; border-radius:12px; border:1px solid var(--teal); color:var(--teal); background:#fff; cursor:pointer; }
+  body.barEntier .q .lib { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.3; }
+  .echeance { font-size:12.5px; color:#fff; background:rgba(255,255,255,.15); padding:4px 10px; border-radius:12px; }
+  .echeance.urgent { background:#B8923A; }
+  #bandeauClos { display:none; background:#C0392B; color:#fff; padding:8px 14px; font-size:14px; }
+  body.clos .barre button[data-outil], body.clos #btnAnnuler, body.clos .chips button, body.clos .q input, body.clos #note, body.clos #appreciation, body.clos #btnBareme { pointer-events:none; opacity:.5; }
+  #boiteAvis { z-index:30; } #avisTexte { white-space:pre-line; font-size:15px; line-height:1.45; }
+  .q.arevoir { background:#FFF1DE; box-shadow:0 0 0 2px #E59B3A inset; padding:4px 6px; }
+  #bandeauRevoir { display:none; background:#FFF1DE; border:1px solid #E59B3A; color:#7a4300; border-radius:6px; padding:6px 8px; font-size:12.5px; margin-bottom:6px; }
+  #bandeauRevoir button { margin-top:5px; font-size:12.5px; padding:4px 10px; border-radius:12px; border:1px solid #E59B3A; background:#fff; color:#7a4300; cursor:pointer; font-weight:600; }
+  .chips button.nr { font-size:12px; color:#555; }
+  .cadreQ { position:absolute; left:0.6%; right:0.6%; border:3px solid var(--teal); border-radius:8px; background:rgba(14,124,134,.05); pointer-events:none; z-index:2; }
+  .cadreQ span { position:absolute; top:-1px; right:-1px; background:var(--teal); color:#fff; font-size:12px; font-weight:600; padding:2px 8px; border-radius:0 6px 0 8px; }
+  #accueil .carte { max-width:680px; }
+  .modeEmploi { list-style:none; padding:0; margin:8px 0; font-size:15px; line-height:1.4; }
+  .modeEmploi li { padding:4px 0; border-bottom:1px solid #eef1f4; }
+  @media (max-height:760px) { .modeEmploi { font-size:14px; } .modeEmploi li { padding:2px 0; } }
+  .modeEmploi b { color:var(--navy); }
+  #tiroirCorrige { display:none; position:relative; width:min(36vw,500px); flex:0 0 auto; background:#fff; min-height:0;
+    border-right:3px solid var(--teal); z-index:1; flex-direction:column; }
+  #tiroirCorrige.ouvert { display:flex; }
+  #tiroirCorrige .teteT { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px 10px; background:#E6F4F1; border-bottom:1px solid #cfe5e1; }
+  #tiroirCorrige .teteT b { color:var(--navy); font-size:15px; }
+  #tiroirCorrige .teteT button { font-size:13px; padding:4px 10px; border-radius:6px; border:1px solid var(--teal); background:#fff; color:var(--teal); cursor:pointer; }
+  #nomCorrige { font-size:12px; color:#555; flex:1; min-width:80px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #aideCorrige { font-size:12.5px; color:#0E5E66; padding:6px 12px; background:#F4FBFA; border-bottom:1px solid #eef3f2; }
+  #corpsCorrige { flex:1; overflow:auto; padding:10px 16px; font-size:14px; line-height:1.5; color:#222; }
+  #corpsCorrige p { margin:4px 0; } #corpsCorrige table { border-collapse:collapse; } #corpsCorrige td { border:1px solid #ccc; padding:3px 6px; }
+  #corpsCorrige .numPage { font-size:11px; color:#999; border-top:1px dashed #ddd; margin-top:10px; padding-top:4px; }
+  #corpsCorrige .ancreQ { background:#FFF3B0; box-shadow:0 0 0 3px #FFF3B0; border-radius:3px; }
+  #btnAjoutElt { display:none; position:fixed; z-index:25; background:var(--teal); color:#fff; border:none; border-radius:16px; padding:6px 12px;
+    font-size:13px; font-weight:600; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+  #elementsQ { display:none; background:#F4FBFA; border:1px solid #cfe5e1; border-radius:6px; padding:6px 8px; font-size:12.5px; margin-bottom:6px; }
+  #elementsQ .titreE { font-weight:700; color:#0E5E66; margin-bottom:2px; }
+  .elts { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .elts button { font-size:12.5px; padding:3px 8px; border-radius:12px; border:1px solid #9dcfc8; background:#fff; color:#0E5E66; cursor:pointer; }
+  .elts button.manque { background:#FDECEC; border-color:#E59B9B; color:#B03030; text-decoration:line-through; }
+  .elts button .suppr { margin-left:6px; color:#999; font-weight:700; }
+  .elts input { font-size:12.5px; padding:3px 6px; border:1px dashed #9dcfc8; border-radius:12px; width:150px; }
+  .picker .manques { margin-top:6px; padding-top:5px; border-top:1px dashed #ddd; font-size:12.5px; }
+  .picker .manques label { display:inline-flex; align-items:center; gap:3px; margin:2px 8px 2px 0; cursor:pointer; }
+  .chips button.nr.choisi { background:#6c7a89; border-color:#6c7a89; color:#fff; }
+  .barre .aideBtn { margin-left:auto; border-color:var(--teal); color:var(--teal); font-weight:600; }
+  #boiteOubli, #boiteArrondi, #boiteAvis { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:25; }
+  #boiteOubli .carte, #boiteArrondi .carte, #boiteAvis .carte { background:#fff; border-radius:10px; padding:16px; width:min(520px, 92vw); }
+  #boiteArrondi label { display:block; padding:4px 0; font-size:15px; }
+  #boiteOubli .boutons, #boiteArrondi .boutons, #boiteAvis .boutons { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap; }
+  #boiteOubli button, #boiteArrondi button, #boiteAvis button { padding:8px 14px; font-size:14px; border-radius:6px; border:1px solid #c9d1d9; background:#fff; cursor:pointer; }
+  #boiteOubli button.ok, #boiteArrondi button.ok, #boiteAvis button.ok { background:var(--teal); color:#fff; border-color:var(--teal); }
   main { flex:1; display:flex; min-height:0; }
   #pages { flex:1; overflow:auto; padding:14px; display:flex; flex-direction:column; align-items:center; gap:14px; }
   .page { position:relative; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.25); }
@@ -36,6 +93,13 @@
   .chips button { min-width:36px; padding:6px 7px; font-size:14px; border:1px solid #c9d1d9; border-radius:14px; background:#fff; cursor:pointer; }
   .chips button.choisi { background:var(--teal); color:#fff; border-color:var(--teal); }
   .chips button.zero.choisi { background:var(--rouge); border-color:var(--rouge); }
+  .picker { position:absolute; z-index:5; background:#fff; border:2px solid var(--rouge); border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.25); padding:8px 10px; width:300px; }
+  .picker .tete { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--navy); margin-bottom:4px; }
+  .picker .tete span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .picker .questions { border-bottom:1px solid #eef1f4; padding-bottom:6px; margin-bottom:4px; align-items:center; }
+  .picker .questions button { min-width:0; font-size:12.5px; padding:4px 8px; }
+  .picker .aideQ { font-size:12px; color:#555; margin-right:2px; }
+  .picker .tete button { border:1px solid #c9d1d9; background:#fff; border-radius:6px; padding:3px 8px; cursor:pointer; }
   .infoQ { font-size:12.5px; color:#0b5f66; background:#E8F6F7; border-radius:6px; padding:6px 8px; margin:4px 0 6px; }
   .infoBareme { font-size:12px; color:#555; background:#FFFBEF; border:1px solid #f0e2bd; border-radius:6px; padding:6px 8px; margin-bottom:6px; }
   .sur20 { font-size:13px; color:var(--teal); margin-top:2px; }
@@ -53,6 +117,9 @@
   #btnBareme { width:100%; margin:4px 0 8px; border-color:var(--teal); color:var(--teal); font-weight:bold; }
   #boiteTexte { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:20; }
   #boiteTexte .carte { background:#fff; border-radius:10px; padding:14px; width:min(520px, 92vw); }
+  #comTypes { margin-bottom:8px; }
+  #comTypes button { font-size:13.5px; color:#D0021B; border-color:#f0b7b7; }
+  #comTypes button .suppr { color:#999; margin-left:6px; font-size:12px; }
   #boiteTexte textarea { min-height:80px; color:#D0021B; font-size:16px; }
   #boiteTexte .boutons { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
   #boiteTexte button { padding:8px 16px; font-size:15px; border-radius:6px; border:1px solid #c9d1d9; background:#fff; }
@@ -66,7 +133,9 @@
   .panneau button.grand.vert { background:var(--teal); color:#fff; } .panneau button.grand.orange { background:var(--or); color:#fff; }
   .aide { font-size:12px; color:#555; line-height:1.4; }
   #accueil { position:fixed; inset:0; background:rgba(31,58,95,.85); display:flex; align-items:center; justify-content:center; z-index:10; }
-  #accueil .carte { background:#fff; border-radius:12px; padding:24px 28px; max-width:620px; line-height:1.5; }
+  #accueil .carte { background:#fff; border-radius:12px; padding:18px 26px; max-width:620px; line-height:1.45;
+                    max-height:calc(100vh - 24px); overflow-y:auto; box-sizing:border-box; }
+  #accueil h2 { font-size:21px; margin-bottom:6px; }
   #accueil h2 { color:var(--navy); margin-top:0; }
   #accueil input { font-size:15px; padding:6px; width:100%; border:1px solid #c9d1d9; border-radius:6px; }
   .etat { font-size:12px; color:#1E8449; min-height:16px; }
@@ -101,59 +170,72 @@ window.onerror = function (msg, src, l) {
   <div class="carte">
     <h2>Correction numérique — <span class="titreEx">DTS IMRT</span></h2>
     <p>Bonjour, ce fichier contient les copies <b>anonymes</b> à corriger (<span id="nbEx"></span> copies). Tout fonctionne dans votre navigateur, sans installation : les copies restent sur votre appareil.</p>
-    <p class="aide">
-      <span class="tactile">📱 <b>Sur tablette</b> : avec un stylet, le stylet écrit et le doigt fait défiler la copie ; sans stylet, utilisez « ✋ Défiler » pour vous déplacer puis reprenez le stylo.<br></span>
-      ✏️ <b>Stylo</b> : écrivez ou entourez à la souris (ou au stylet) &nbsp;·&nbsp; 🔤 <b>Texte</b> : cliquez où placer un commentaire<br>
-      🖍 <b>Surligneur</b> &nbsp;·&nbsp; 🧽 <b>Gomme</b> : cliquez sur une annotation pour l'effacer<br>
-      <b>Noter vite :</b> à droite, la question en cours est encadrée. Un <b>✓</b> posé sur la copie lui donne tous ses points, un <b>✗</b> lui donne 0, et l'on passe à la question suivante.
-      Pour une note partielle, touchez simplement la valeur (0 · 0,5 · 1 …) sous la question. Effacer un tampon retire les points qu'il avait donnés.<br>
-      Le total et la note sur 20 se calculent seuls ; ajoutez une appréciation si vous le souhaitez.<br>
-      Votre travail est <b>enregistré automatiquement</b> : vous pouvez fermer et reprendre plus tard sur ce même ordinateur.<br>
-      <span class="horsLigne">À la fin : <b>« Terminer et exporter »</b>, puis renvoyez le petit fichier obtenu à la coordination.</span>
-      <span class="enLigne" style="display:none">À la fin : <b>« Terminer et envoyer »</b> : votre correction part directement à la coordination (vous pouvez l'envoyer plusieurs fois).</span>
-    </p>
+    <ul class="modeEmploi">
+      <li class="tactile">📱 <b>Tablette</b> : le stylet écrit, le doigt fait défiler (sans stylet : « ✋ Défiler »).</li>
+      <li>✏️ <b>Stylo</b> · 🖍 <b>Surligneur</b> · 🧽 <b>Gomme</b> : annoter ou effacer. ✓ ✗ : marques sur la copie (sans effet sur la note).</li>
+      <li>🔢 <b>Points</b> : cliquez sur la copie à côté de la réponse, puis sur la valeur. <b>NR (0)</b> = pas de réponse.</li>
+      <li>💬 <b>Commentaire</b> : cliquez sur la copie. <b>Pour corriger un commentaire ou une note déjà posés, cliquez simplement dessus.</b></li>
+      <li>📖 <b>Corrigé</b> : importez le vôtre (PDF ou Word) pour l'avoir à côté de la copie. Sélectionnez-y les <b>éléments attendus</b> ; sur chaque copie, un clic signale ceux qui <b>manquent</b>.</li>
+      <li>🧮 Le total et la note sur 20 se calculent seuls. Votre travail s'enregistre automatiquement.</li>
+      <li class="enLigne" style="display:none">🌐 Internet sert à <b>ouvrir</b> et à <b>envoyer</b> : une coupure pendant la correction n'est pas grave.</li>
+      <li>🔒 Le barème vient de votre sujet ; si vous le modifiez, les copies déjà corrigées passent en ⚠ « à revoir ».</li>
+      <li><span class="horsLigne">📤 À la fin : <b>« Terminer et exporter »</b>, puis envoyez le fichier obtenu à la coordination.</span><span class="enLigne" style="display:none">📤 À la fin : <b>« Terminer et envoyer »</b> (vous pouvez renvoyer autant de fois que nécessaire).</span></li>
+      <li>❓ Ce mode d'emploi reste disponible avec le bouton <b>Aide</b>, en haut à droite.</li>
+    </ul>
     <p><label>Votre nom (correcteur) :<br><input id="nomCorrecteur" placeholder="ex. M. Dupont"></label></p>
-    <button class="grand vert" onclick="commencer()">Commencer la correction</button>
+    <button class="grand vert" id="btnCommencer" onclick="commencer()">Commencer la correction</button>
   </div>
 </div>
 
 <header>
   <h1 class="titreEx">DTS IMRT</h1>
   <span id="infoCopie"></span>
+  <span class="echeance" id="echeance" style="display:none"></span>
   <span class="prog" id="progression"></span>
 </header>
+<div id="bandeauClos"></div>
 <div class="barre">
-  <button onclick="aller(-1)" title="Copie précédente">◀</button>
-  <select id="choixCopie" onchange="ouvrir(+this.value)"></select>
-  <button onclick="aller(1)" title="Copie suivante">▶</button>
+  <button id="btnPrec" onclick="aller(-1)" title="Copie précédente">◀</button>
+  <span class="choixCopies">
+    <select id="choixCopie" onchange="vuListe(); allerA(+this.value)" onfocus="vuListe()" title="Cliquez pour voir la liste de toutes les copies et aller directement à l'une d'elles">
+    </select>
+    <span class="bulle" id="bulleListe" style="display:none">📋 Cliquez ici pour voir <b>toutes les copies</b> (✔ terminée · ◐ en cours · ○ à faire · ⚠ à revoir) et aller directement à l'une d'elles.<button onclick="vuListe()">OK</button></span>
+  </span>
+  <button id="btnSuiv" onclick="aller(1)" title="Copie suivante">▶</button>
   <span class="sep"></span>
   <button data-outil="main" onclick="outil('main')" title="Faire défiler la copie avec le doigt">✋ Défiler</button>
   <button data-outil="stylo" class="actif" onclick="outil('stylo')">✏️ Stylo</button>
-  <button data-outil="texte" onclick="outil('texte')">🔤 Texte</button>
+  <button data-outil="texte" onclick="outil('texte')" title="Écrire un commentaire sur la copie, ou en choisir un parmi les commentaires enregistrés">💬 Commentaires</button>
   <button data-outil="ok" onclick="outil('ok')">✓</button>
   <button data-outil="ko" onclick="outil('ko')">✗</button>
+  <button data-outil="pts" onclick="outil('pts')" title="Inscrire sur la copie les points de la question en cours">🔢 Points</button>
   <button data-outil="surligneur" onclick="outil('surligneur')">🖍 Surligneur</button>
   <button data-outil="gomme" onclick="outil('gomme')">🧽 Gomme</button>
-  <button onclick="annuler()" title="Annuler la dernière annotation">↶ Annuler</button>
+  <button id="btnAnnuler" onclick="annuler()" title="Annuler la dernière annotation">↶ Annuler</button>
   <span class="sep"></span>
-  <button onclick="zoom(0.85)">－</button><button onclick="zoom(1.18)">＋</button>
+  <button onclick="zoom(0.85)" title="Réduire la copie">Zoom −</button><button onclick="zoom(1.18)" title="Agrandir la copie">Zoom +</button>
+  <button id="btnCorrige" onclick="basculerCorrige()" title="Afficher votre corrigé à côté de la copie">📖 Corrigé</button>
+  <button class="aideBtn" onclick="montrerAide()" title="Revoir le mode d'emploi">❓ Aide</button>
 </div>
 <main>
   <div id="pages"></div>
   <div class="panneau">
-    <h2>Barème</h2>
+    <h2 class="titreBar">Barème <button type="button" id="btnBarEntier" onclick="basculerBareme()">↕ Questions en entier</button></h2>
     <div class="infoBareme" id="infoBareme"></div>
-    <label class="aide" style="display:block;margin:2px 0 4px"><input type="checkbox" id="autoPts" checked onchange="etat.autoPts = this.checked; majInfoQ(); sauver()"> Les tampons ✓ / ✗ posés sur la copie donnent les points de la question en cours</label>
     <div class="infoQ" id="infoQ"></div>
+    <div id="bandeauRevoir"></div>
+    <div id="elementsQ"></div>
+    <label class="aide" style="display:block;margin:0 0 6px"><input type="checkbox" id="parQuestion" onchange="modeParQuestion(this.checked)"> Je corrige question par question (même question d'une copie à l'autre, sans alerte d'oubli)</label>
     <div id="bareme"></div>
-    <button id="btnBareme" class="petit" onclick="editerBareme()" style="display:none">✏️ Créer / modifier le barème</button>
+    <button id="btnBareme" class="petit" onclick="editerBareme()" style="display:none">🔒 Modifier le barème</button>
     <div class="total" id="total"></div>
     <div class="sur20" id="sur20"></div>
     <div class="note20">Note : <input id="note" type="text" inputmode="decimal" oninput="noteManuelle()"> / 20</div>
     <h2>Appréciation</h2>
     <textarea id="appreciation" oninput="sauver()"></textarea>
     <div class="etat" id="etat"></div>
-    <button class="grand vert" onclick="aller(1)">Copie suivante ▶</button>
+    <div class="etat" id="etatNuage"></div>
+    <button class="grand vert" id="btnSuivante" onclick="aller(1)">Copie suivante ▶</button>
     <button class="grand orange" id="btnExport" onclick="exporter()">📤 Terminer et exporter</button>
     <div class="etat" id="etatEnvoi"></div>
     <p class="aide">Vous pouvez exporter à tout moment, même si toutes les copies ne sont pas corrigées : l'export indique lesquelles restent à faire.</p>
@@ -162,21 +244,271 @@ window.onerror = function (msg, src, l) {
 </main>
 
 <div id="boiteBareme"><div class="carte">
-  <b>Votre barème</b> <span class="aide">— une ligne par question ou exercice, valable pour toutes les copies. Vous pouvez le faire évoluer à tout moment : les notes déjà calculées sont mises à jour (sauf une note saisie à la main).</span>
+  <b>Votre barème</b> <span class="aide">— une ligne par question ou exercice, valable pour toutes les copies. Les notes déjà calculées sont mises à jour (sauf une note saisie à la main) et les copies déjà corrigées passent en ⚠ « à revoir », avec les questions concernées en orange.</span>
   <div id="lignesBareme"></div>
   <p><button onclick="ajouterLigneBareme('Question ' + (document.querySelectorAll('#lignesBareme .ligneBar').length + 1), null)">➕ Ajouter une ligne</button>
      <span id="totalBareme" style="margin-left:10px;color:var(--teal);font-weight:bold"></span></p>
   <div class="boutons"><button onclick="fermerBareme(false)">Annuler</button><button class="ok" onclick="fermerBareme(true)">Valider le barème</button></div>
 </div></div>
+<div id="boiteOubli" class="boiteModale"><div class="carte">
+  <b>⚠ Il reste des questions sans note sur cette copie</b>
+  <ul id="listeOubli" class="aide"></ul>
+  <label class="aide" style="display:block"><input type="checkbox" id="oubliParQuestion"> Je corrige <b>question par question</b> (la même question sur toutes les copies) : ne plus me demander</label>
+  <div class="boutons"><button class="ok" onclick="fermerOubli(false)">Rester et compléter</button><button onclick="fermerOubli(true)">Passer quand même</button></div>
+</div></div>
+<div id="boiteArrondi"><div class="carte">
+  <b>Notes juste en dessous de la moyenne</b>
+  <p class="aide">Ces copies ont une note comprise entre 9,5 et 10. Souhaitez-vous les arrondir à <b>10 / 20</b> ? Décochez celles à laisser telles quelles.</p>
+  <div id="listeArrondi"></div>
+  <div class="boutons"><button onclick="fermerArrondi(null)">Revenir à la correction</button><button onclick="fermerArrondi(false)">Garder les notes</button><button class="ok" onclick="fermerArrondi(true)">Arrondir les copies cochées à 10</button></div>
+</div></div>
+<div id="tiroirCorrige">
+  <div class="teteT"><b>📖 Mon corrigé</b><span id="nomCorrige"></span>
+    <button type="button" onclick="document.getElementById('fichierCorrige').click()">📂 Importer (PDF ou Word)</button>
+    <button type="button" id="btnGrandCorrige" onclick="ouvrirCorrigeGrand()" style="display:none">↗ En grand</button>
+    <button type="button" onclick="basculerCorrige(false)" title="Fermer">✕</button></div>
+  <div id="aideCorrige">Sélectionnez un mot ou une phrase du corrigé, puis cliquez sur « ➕ Élément attendu » : il s'ajoute à la question en cours.</div>
+  <div id="corpsCorrige"></div>
+  <input type="file" id="fichierCorrige" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+         style="display:none" onchange="importerCorrige(this.files[0]); this.value=''">
+</div>
+<button type="button" id="btnAjoutElt">➕ Élément attendu</button>
+<div id="boiteAvis"><div class="carte"><div id="avisTexte"></div><div class="boutons" id="avisBoutons"></div></div></div>
 <div id="boiteTexte"><div class="carte">
-  <b>Commentaire</b>
-  <textarea id="saisieTexte" placeholder="Écrivez votre commentaire (Entrée = nouvelle ligne)"></textarea>
-  <div class="boutons"><button onclick="fermerTexte(false)">Annuler</button><button class="ok" onclick="fermerTexte(true)">Placer le commentaire</button></div>
+  <b id="titreTexte">Commentaire</b>
+  <div class="aide" style="margin:2px 0 4px">Commentaires enregistrés (un clic le place sur la copie) :</div>
+  <div class="chips" id="comTypes"></div>
+  <textarea id="saisieTexte" placeholder="… ou écrivez votre commentaire (Entrée = nouvelle ligne)"></textarea>
+  <label class="aide" style="display:block;margin-top:4px"><input type="checkbox" id="garderCom"> Enregistrer ce commentaire pour le réutiliser</label>
+  <div class="boutons"><button id="btnSupprTexte" onclick="fermerTexte('suppr')" style="display:none;margin-right:auto;color:#C0392B">🗑 Supprimer</button><button onclick="fermerTexte(false)">Annuler</button><button class="ok" id="btnOkTexte" onclick="fermerTexte(true)">Placer le commentaire</button></div>
 </div></div>
 <script>
 const SUPA_URL = "https://pgmcsuezihyrdclzgijj.supabase.co", SUPA_CLE = "sb_publishable_ysVI79VwL3whZ_4TPy4Exw_3k7P_Z99";
 const JETON = new URLSearchParams(location.hash.slice(1)).get("c");
-let RETOUR_SERVEUR = null;
+let RETOUR_SERVEUR = null, CORRIGE_SERVEUR = null, CORRIGE = null;
+// messages affichés DANS la page : les fenêtres du navigateur (alert/confirm) peuvent être bloquées
+// (« Ne pas autoriser ce site à vous solliciter à nouveau ») et la confirmation d'envoi n'apparaissait plus
+function avis(texte, boutons) {
+  boutons = boutons || [["OK", true, "ok"]];
+  return new Promise(res => {
+    const b = document.getElementById("boiteAvis"), z = document.getElementById("avisBoutons");
+    document.getElementById("avisTexte").textContent = texte; z.innerHTML = "";
+    boutons.forEach(([t, v, cl]) => {
+      const x = document.createElement("button"); x.type = "button"; x.textContent = t; if (cl) x.className = cl;
+      x.onclick = () => { b.style.display = "none"; res(v); }; z.append(x);
+    });
+    b.style.display = "flex";
+  });
+}
+/* ---------- corrigé de l'intervenant (PDF ou Word) ---------- */
+const CDN_MAMMOTH = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js";
+const CDN_PDF = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const CDN_PDF_W = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function chargerScript(u) {
+  return new Promise((ok, ko) => {
+    if (document.querySelector(`script[src="${u}"]`)) return ok();
+    const sc = document.createElement("script"); sc.src = u; sc.onload = ok; sc.onerror = () => ko(new Error("script")); document.head.append(sc);
+  });
+}
+function enB64(u8) { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function deB64(t) { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function echapper(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+async function importerCorrige(f) {
+  if (!f) return;
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (["pdf", "docx"].indexOf(ext) < 0)
+    return avis("Ce format n'est pas pris en charge.\n\nEnregistrez votre corrigé en PDF ou en Word (.docx), puis importez-le à nouveau.\n(Ancien fichier Word « .doc » : ouvrez-le dans Word, puis Fichier › Enregistrer sous › Document Word .docx.)");
+  if (f.size > 10 * 1024 * 1024) return avis("Ce fichier dépasse 10 Mo. Enregistrez-le en PDF plus léger (sans images en haute définition), puis réessayez.");
+  CORRIGE = { nom: f.name, type: ext, data: enB64(new Uint8Array(await f.arrayBuffer())), le: new Date().toISOString() };
+  try { await idb("readwrite", st => st.put(CORRIGE, "corrige:" + EXAM.id)); } catch (e) {}
+  basculerCorrige(true); await afficherCorrige(); transmettreCorrige();
+}
+async function transmettreCorrige() {
+  majBoutonCorrige();
+  if (!EXAM.enLigne || !CORRIGE) return;
+  const n = document.getElementById("etatNuage");
+  try { await rpc("correction_corrige", { p_jeton: JETON, p_corrige: CORRIGE }); CORRIGE.transmis = true;
+        n.textContent = "📖 Corrigé transmis à la coordination."; n.style.color = ""; }
+  catch (e) { CORRIGE.transmis = false; n.textContent = "📖 Corrigé enregistré sur cet appareil ; il sera transmis dès que la connexion le permettra."; n.style.color = "#B8923A"; }
+  try { await idb("readwrite", st => st.put(CORRIGE, "corrige:" + EXAM.id)); } catch (e) {}
+}
+async function chargerCorrige() {
+  let loc = null; try { loc = await idb("readonly", st => st.get("corrige:" + EXAM.id)); } catch (e) {}
+  const srv = CORRIGE_SERVEUR && CORRIGE_SERVEUR.data ? CORRIGE_SERVEUR : null;
+  CORRIGE = srv && (!loc || String(srv.le || "") >= String(loc.le || "")) ? Object.assign({}, srv, { transmis: true }) : (loc || null);
+  majBoutonCorrige();
+  if (CORRIGE && EXAM.enLigne && !CORRIGE.transmis) transmettreCorrige();
+}
+function majBoutonCorrige() {
+  const b = document.getElementById("btnCorrige"); if (b) b.textContent = CORRIGE ? "📖 Corrigé ✔" : "📖 Corrigé";
+  const g = document.getElementById("btnGrandCorrige"); if (g) g.style.display = CORRIGE ? "" : "none";
+  const nm = document.getElementById("nomCorrige"); if (nm) nm.textContent = CORRIGE ? CORRIGE.nom : "";
+}
+let corrigeAffiche = null;
+async function afficherCorrige() {
+  const z = document.getElementById("corpsCorrige");
+  majBoutonCorrige();
+  if (!CORRIGE) {
+    corrigeAffiche = null;
+    z.innerHTML = '<p style="margin-top:18px">Vous n\'avez pas encore importé de corrigé.</p><p>Importez-le (PDF ou Word, <b>mise en forme libre</b> : seuls les numéros de question servent à s\'y repérer). '
+      + 'Vous l\'aurez sous les yeux pendant toute la correction, et il sera transmis à la coordination avec vos notes.</p>'
+      + '<p><button type="button" class="grand vert" onclick="document.getElementById(\'fichierCorrige\').click()">📂 Importer mon corrigé</button></p>';
+    return;
+  }
+  if (corrigeAffiche === CORRIGE.le) { allerQuestionCorrige(); return; }
+  z.textContent = "Ouverture du corrigé…";
+  try {
+    const octets = deB64(CORRIGE.data);
+    if (CORRIGE.type === "docx") {
+      await chargerScript(CDN_MAMMOTH);
+      z.innerHTML = (await mammoth.convertToHtml({ arrayBuffer: octets.buffer })).value || "<p>(document vide)</p>";
+    } else {
+      await chargerScript(CDN_PDF);
+      pdfjsLib.GlobalWorkerOptions.workerSrc = CDN_PDF_W;
+      const pdf = await pdfjsLib.getDocument({ data: octets }).promise;
+      let html = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const tc = await (await pdf.getPage(i)).getTextContent(), lignes = [];
+        let cur = null, y0 = null;
+        tc.items.forEach(it => {
+          const y = Math.round(it.transform[5]);
+          if (cur === null || Math.abs(y - y0) > 3) { cur = []; lignes.push(cur); y0 = y; }
+          cur.push(it.str);
+        });
+        html += `<div class="numPage">Page ${i}</div>` + lignes.map(l => l.join(" ").replace(/\s+/g, " ").trim()).filter(Boolean)
+                                                             .map(t => `<p>${echapper(t)}</p>`).join("");
+      }
+      if (!html.replace(/<[^>]+>|Page \d+/g, "").trim())
+        html = "<p>Ce PDF ne contient pas de texte (document scanné) : consultez-le avec « ↗ En grand », et ajoutez les éléments attendus à la main dans le panneau de droite.</p>";
+      z.innerHTML = html;
+    }
+    corrigeAffiche = CORRIGE.le;
+  } catch (e) {
+    z.innerHTML = "<p>Impossible d'afficher ce corrigé ici (connexion Internet nécessaire pour l'aperçu). Vous pouvez l'ouvrir avec « ↗ En grand ».</p>";
+  }
+  allerQuestionCorrige();
+}
+function ouvrirCorrigeGrand() {
+  if (!CORRIGE) return;
+  const pdf = CORRIGE.type === "pdf";
+  const u = URL.createObjectURL(new Blob([deB64(CORRIGE.data)], { type: pdf ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
+  if (pdf) window.open(u, "_blank"); else { const a = document.createElement("a"); a.href = u; a.download = CORRIGE.nom; a.click(); }
+}
+let largeurSansCorrige = null;
+function basculerCorrige(o) {
+  const t = document.getElementById("tiroirCorrige"), pg = document.getElementById("pages");
+  if (t.parentElement !== pg.parentElement) pg.parentElement.insertBefore(t, pg);   // à côté de la copie, pas par-dessus
+  if (o === undefined) o = !t.classList.contains("ouvert");
+  const deja = t.classList.contains("ouvert");
+  t.classList.toggle("ouvert", o);
+  if (o) { const bl = document.getElementById("bulleListe"); if (bl) bl.style.display = "none"; }
+  if (o && !deja) {            // la copie se réduit pour rester entièrement visible
+    largeurSansCorrige = largeur;
+    const dispo = pg.clientWidth - 30;
+    if (dispo > 300 && largeur > dispo) zoom(dispo / largeur);
+  } else if (!o && deja && largeurSansCorrige) { zoom(largeurSansCorrige / largeur); largeurSansCorrige = null; }
+  if (o) afficherCorrige(); else document.getElementById("btnAjoutElt").style.display = "none";
+}
+function numQ(L) { const m = /Q(\d+)/.exec((L && L.q && L.q.label) || ""); return m ? +m[1] : null; }
+function allerQuestionCorrige() {     // se place sur « 4. », « 4) », « Q4 », « Question 4 »… dans le corrigé
+  const t = document.getElementById("tiroirCorrige"), z = document.getElementById("corpsCorrige");
+  z.querySelectorAll(".ancreQ").forEach(e => e.classList.remove("ancreQ"));
+  if (!t.classList.contains("ouvert") || !CORRIGE) return;
+  const n = numQ(lignesQ[qActive]); if (n == null) return;
+  const re = new RegExp("^\\s*(?:Q(?:uestion)?\\s*(?:n°\\s*)?" + n + "(?!\\d)|" + n + "\\s*(?:[.)/:\\-–]|$))", "i");
+  let el = [...z.querySelectorAll("p, li, h1, h2, h3, h4, h5, td")].find(e => re.test(e.textContent));
+  if (!el) { const ol = z.querySelector("ol"); if (ol && ol.children[n - 1]) el = ol.children[n - 1]; }
+  if (el) { el.classList.add("ancreQ"); el.scrollIntoView({ block: "start", behavior: "smooth" }); }
+}
+// sélection d'un terme dans le corrigé -> élément attendu de la question en cours
+function surSelection() {
+  const b = document.getElementById("btnAjoutElt"), z = document.getElementById("corpsCorrige"), sel = window.getSelection();
+  const txt = sel ? sel.toString().replace(/\s+/g, " ").trim() : "";
+  const L = lignesQ[qActive];
+  if (!txt || txt.length > 160 || !L || L.q.q === "G" || !sel.rangeCount || !z.contains(sel.anchorNode)) { b.style.display = "none"; return; }
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  b.textContent = "➕ Élément attendu pour " + (codeQ(L.q, qActive) || "la question");
+  b.style.left = Math.max(6, Math.min(window.innerWidth - 260, r.left)) + "px";
+  b.style.top = Math.max(6, r.bottom + 6) + "px"; b.style.display = "block";
+  b.onclick = () => { ajouterElement(L.q.q, txt); sel.removeAllRanges(); b.style.display = "none"; };
+}
+let minuteurSel = null;
+document.addEventListener("selectionchange", () => { clearTimeout(minuteurSel); minuteurSel = setTimeout(surSelection, 250); });
+function elementsDe(q) { etat.elements = etat.elements || {}; return (etat.elements[q] = etat.elements[q] || []); }
+function manquesDe(q) { const c = etat.copies[EXAM.copies[courante].num]; c.manques = c.manques || {}; return (c.manques[q] = c.manques[q] || []); }
+function ajouterElement(q, t) {
+  t = String(t).replace(/\s+/g, " ").trim().replace(/^[-•·–\s]+/, "").replace(/[\s;,.:]+$/, "");
+  if (!t) return;
+  const l = elementsDe(q); if (l.indexOf(t) < 0) l.push(t);
+  sauver(); majElements();
+}
+function retirerElement(q, t) {
+  const l = elementsDe(q), i = l.indexOf(t); if (i >= 0) l.splice(i, 1);
+  EXAM.copies.forEach(cp => { const m = (etat.copies[cp.num].manques || {})[q]; if (m && m.indexOf(t) >= 0) m.splice(m.indexOf(t), 1); });
+  majAnnotManque(q); sauver(); majElements();
+}
+function basculerManque(q, t) {
+  const l = manquesDe(q), i = l.indexOf(t);
+  if (i >= 0) l.splice(i, 1); else l.push(t);
+  majAnnotManque(q); sauver(); majElements();
+}
+function majAnnotManque(q) {         // « Manque : … » inscrit sous la note de la question
+  const c = etat.copies[EXAM.copies[courante].num], l = (c.manques || {})[q] || [];
+  let note = null, pNote = null;
+  Object.keys(c.annotations).forEach(pp => {
+    const A = c.annotations[pp];
+    for (let k = A.length - 1; k >= 0; k--) if (A[k].manque === q) A.splice(k, 1);
+    const n = A.find(a => a.pts && a.q === q); if (n) { note = n; pNote = +pp; }
+  });
+  const cvs = document.querySelectorAll(".page canvas");
+  if (note && l.length) {
+    const cv = cvs[pNote], r = cv && cv.height ? cv.width / cv.height : 0.707;
+    // texte replié sur plusieurs lignes et décalé vers la gauche pour rester dans la page
+    let lignes = ["Manque : " + l.join(", ")], larg = 0;
+    if (cv && cv.width) {
+      const ctx = cv.getContext("2d"); ctx.save(); ctx.font = `${Math.round(0.019 * cv.width)}px Segoe UI, Arial`;
+      const mesure = t => ctx.measureText(t).width / cv.width;
+      lignes = []; let cur = "Manque :";
+      l.forEach((t, i) => { const essai = cur + " " + t + (i < l.length - 1 ? "," : "");
+        if (mesure(essai) > 0.55 && cur !== "Manque :") { lignes.push(cur); cur = "   " + t + (i < l.length - 1 ? "," : ""); } else cur = essai; });
+      lignes.push(cur); larg = Math.max(...lignes.map(mesure)); ctx.restore();
+    }
+    const x = Math.max(0.02, Math.min(note.x, 0.97 - larg));
+    annots(pNote).push({ t: "texte", manque: q, x: +x.toFixed(4), y: +(note.y + 0.03 * r).toFixed(4), s: lignes.join("\n") });
+  }
+  cvs.forEach((cv, i) => dessiner(cv, i));
+}
+function majElements() {
+  const z = document.getElementById("elementsQ"), L = lignesQ[qActive];
+  if (!z) return;
+  if (!L || L.q.q === "G" || !EXAM.copies.length) { z.style.display = "none"; return; }
+  const q = L.q.q, el = elementsDe(q), mq = manquesDe(q);
+  z.style.display = "block"; z.innerHTML = "";
+  const t = document.createElement("div"); t.className = "titreE";
+  t.textContent = "📋 Éléments attendus — " + (codeQ(L.q, qActive) || "question");
+  const a = document.createElement("div"); a.className = "aide"; a.style.margin = "0";
+  a.textContent = el.length ? "Cliquez sur un élément absent de cette copie : il est barré et « Manque : … » s'inscrit sous la note."
+                            : "Aucun élément pour l'instant : sélectionnez-les dans votre corrigé (📖) ou ajoutez-les ici.";
+  const box = document.createElement("div"); box.className = "elts";
+  el.forEach(term => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = mq.indexOf(term) >= 0 ? "manque" : ""; b.textContent = term;
+    b.title = mq.indexOf(term) >= 0 ? "Signalé comme manquant sur cette copie (cliquer pour annuler)" : "Cliquer s'il manque sur cette copie";
+    b.onclick = () => basculerManque(q, term);
+    const x = document.createElement("span"); x.className = "suppr"; x.textContent = "×"; x.title = "Retirer de la liste (pour toutes les copies)";
+    x.onclick = async e => { e.stopPropagation();
+      if (await avis(`Retirer « ${term} » des éléments attendus (pour toutes les copies) ?`, [["Annuler", false], ["Retirer", true, "ok"]])) retirerElement(q, term); };
+    b.append(x); box.append(b);
+  });
+  const inp = document.createElement("input"); inp.placeholder = "+ ajouter un élément";
+  inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) { ajouterElement(q, inp.value); } };
+  box.append(inp);
+  z.append(t, a, box);
+}
+function montrerAide() {
+  document.getElementById("btnCommencer").textContent = "Reprendre la correction";
+  document.getElementById("accueil").style.display = "";
+}
 async function rpc(fonction, corps) {
   const r = await fetch(SUPA_URL + "/rest/v1/rpc/" + fonction, { method: "POST",
     headers: { "Content-Type": "application/json", "apikey": SUPA_CLE }, body: JSON.stringify(corps) });
@@ -191,18 +523,47 @@ let courante = 0, outilActif = "stylo", largeur = 820, outilAvantTexte = "stylo"
 function charger() {
   let local = false;
   try { const s = localStorage.getItem(CLE); if (s) { etat = JSON.parse(s); local = true; } } catch (e) {}
+  // un travail plus récent enregistré en ligne (autre appareil) l'emporte sur celui de ce navigateur
+  if (RETOUR_SERVEUR && RETOUR_SERVEUR._le && (!local || !etat.majLe || new Date(RETOUR_SERVEUR._le).getTime() > etat.majLe + 5000)) local = false;
   if (!local && RETOUR_SERVEUR) {          // correction déjà envoyée depuis un autre appareil : on la reprend
     etat.correcteur = RETOUR_SERVEUR.correcteur || "";
     etat.copies = RETOUR_SERVEUR.copies || {};
     etat.maxs = {}; (RETOUR_SERVEUR.bareme || []).forEach(q => { if (q.max != null) etat.maxs[q.q] = q.max; });
     if ((RETOUR_SERVEUR.bareme || []).length) etat.baremePerso = RETOUR_SERVEUR.bareme;
+    if (RETOUR_SERVEUR.elements) etat.elements = RETOUR_SERVEUR.elements;
+    if (RETOUR_SERVEUR._le) etat.majLe = new Date(RETOUR_SERVEUR._le).getTime();
   }
   etat.maxs = etat.maxs || {};
   EXAM.copies.forEach(c => { if (!etat.copies[c.num]) etat.copies[c.num] = { points:{}, note:"", noteManuelle:false, appreciation:"", annotations:{} }; });
 }
+let brouillonModifie = false, brouillonEnCours = false;
+function sortieRetour() {
+  return { type: "correction_dts_imrt", version: 1, id: EXAM.id, titre: EXAM.titre,
+           correcteur: etat.correcteur, exporte_le: new Date().toISOString(), bareme: BAR().map(q => Object.assign({}, q, { max: maxDe(q) })),
+           intervenant: EXAM.intervenant || "", epreuve: EXAM.epreuve || "", parties: EXAM.parties || [],
+           ue: EXAM.ue || "", ue_id: EXAM.ue_id || null, session: EXAM.session || null,
+           bareme_modifie: etat.baremeModifie || null, elements: etat.elements || {}, copies: etat.copies };
+}
+async function envoyerBrouillon() {
+  if (!EXAM || !EXAM.enLigne || !brouillonModifie || brouillonEnCours || document.body.classList.contains("clos")) return;
+  brouillonEnCours = true; brouillonModifie = false;
+  const n = document.getElementById("etatNuage");
+  try {
+    const t = await rpc("correction_brouillon", { p_jeton: JETON, p_brouillon: sortieRetour() });
+    n.textContent = "☁ Sauvegardé en ligne à " + new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    n.style.color = "";
+  } catch (e) {
+    brouillonModifie = true;
+    const m = String(e && e.message || "");
+    if (/CLOTURE|DELAI/.test(m)) verrouiller(/CLOTURE/.test(m) ? "cloture" : "delai");
+    else { n.textContent = "☁ Sauvegarde en ligne impossible pour l'instant (connexion ?) — votre travail reste sur cet appareil"; n.style.color = "#B8923A"; }
+  }
+  brouillonEnCours = false;
+}
 function sauver() {
   const c = etat.copies[EXAM.copies[courante].num];
   c.appreciation = document.getElementById("appreciation").value;
+  etat.majLe = Date.now(); brouillonModifie = true;
   try { localStorage.setItem(CLE, JSON.stringify(etat)); document.getElementById("etat").textContent = "✔ enregistré automatiquement"; }
   catch (e) { document.getElementById("etat").textContent = "⚠ enregistrement automatique impossible : pensez à exporter régulièrement"; }
   majProgression();
@@ -214,11 +575,24 @@ function commencer() {
   sauver();
 }
 function corrigee(c) { return c.note !== "" && c.note !== null && c.note !== undefined; }
+function etatCopie(c) {          // "fini" · "encours" · "vide" · "revoir"
+  if ((c.aRevoir || []).length) return "revoir";
+  const bar = BAR();
+  if (bar.length) {
+    const n = bar.filter(q => nombre((c.points || {})[q.q]) !== null).length;
+    if (n === bar.length) return "fini";
+    if (n || corrigee(c) || Object.keys(c.annotations || {}).some(p => (c.annotations[p] || []).length)) return "encours";
+    return "vide";
+  }
+  if (corrigee(c)) return "fini";
+  return Object.keys(c.annotations || {}).some(p => (c.annotations[p] || []).length) ? "encours" : "vide";
+}
 function majProgression() {
-  const n = EXAM.copies.filter(c => corrigee(etat.copies[c.num])).length;
-  document.getElementById("progression").textContent = `${n} / ${EXAM.copies.length} copies notées`;
+  const etats = EXAM.copies.map(c => etatCopie(etat.copies[c.num]));
+  const n = etats.filter(e => e === "fini").length, m = etats.filter(e => e === "encours").length, r = etats.filter(e => e === "revoir").length;
+  document.getElementById("progression").textContent = `${n} / ${EXAM.copies.length} copies terminées` + (m ? ` · ${m} en cours` : "") + (r ? ` · ⚠ ${r} à revoir` : "");
   const sel = document.getElementById("choixCopie");
-  EXAM.copies.forEach((c, i) => { sel.options[i].textContent = `${corrigee(etat.copies[c.num]) ? "✔" : "○"} Copie ${i + 1} — n° ${c.num}`; });
+  EXAM.copies.forEach((c, i) => { sel.options[i].textContent = `${{ fini: "✔", encours: "◐", vide: "○", revoir: "⚠" }[etats[i]]} Copie ${i + 1} — n° ${c.num}`; });
 }
 
 /* ---------- copies et pages ---------- */
@@ -227,6 +601,11 @@ function ouvrir(i) {
   const copie = EXAM.copies[courante], c = etat.copies[copie.num];
   document.getElementById("choixCopie").value = courante;
   document.getElementById("infoCopie").textContent = `Copie ${courante + 1} / ${EXAM.copies.length}  ·  n° anonyme ${copie.num}`;
+  const derniere = courante >= EXAM.copies.length - 1;
+  document.getElementById("btnSuivante").disabled = derniere;
+  document.getElementById("btnSuivante").textContent = derniere ? "Dernière copie" : "Copie suivante ▶";
+  document.getElementById("btnSuiv").disabled = derniere;
+  document.getElementById("btnPrec").disabled = courante === 0;
   const zone = document.getElementById("pages"); zone.innerHTML = ""; zone.scrollTop = 0;
   copie.pages.forEach((src, p) => {
     const d = document.createElement("div"); d.className = "page"; d.style.width = largeur + "px";
@@ -244,7 +623,7 @@ function ouvrir(i) {
     l.onclick = e => { if (e.target.tagName !== "INPUT") activer(k); };
     l.innerHTML = `<span class="lib" title="${q.label.replace(/"/g,'&quot;')}">${q.label}</span>`;
     const inp = document.createElement("input"); inp.inputMode = "decimal"; inp.value = vide(c.points[q.q]);
-    inp.oninput = () => { c.points[q.q] = inp.value.replace(",", "."); calculer(); majChips(k); };
+    inp.oninput = () => { c.points[q.q] = inp.value.replace(",", "."); if (c.nr) delete c.nr[q.q]; retirerRevoir(q.q); calculer(); majChips(k); };
     inp.onfocus = () => activer(k, true);
     const mx = document.createElement("span"); mx.className = "max";
     if (q.max != null) mx.textContent = "/ " + String(q.max).replace(".", ",");
@@ -252,6 +631,8 @@ function ouvrir(i) {
       mx.append("/ ");
       const im = document.createElement("input"); im.inputMode = "decimal"; im.placeholder = "?"; im.title = "Nombre de points de la question";
       im.value = vide(etat.maxs[q.q]).toString().replace(".", ",");
+      im.onfocus = () => { im.dataset.avant = vide(etat.maxs[q.q]); };
+      im.onchange = () => { const a = nombre(im.dataset.avant), v = nombre(im.value); if (a !== null && v !== a) marquerRevoir([q.q]); };
       im.oninput = () => { const v = nombre(im.value); if (v === null) delete etat.maxs[q.q]; else etat.maxs[q.q] = v; recalculerToutes(); calculer(); construireChips(k); majInfoQ(); };
       mx.append(im);
     }
@@ -260,23 +641,65 @@ function ouvrir(i) {
     lignesQ.push({ q, inp, l, ch });
     construireChips(k);
   });
-  // question en cours : la première sans points
+  // question en cours : la première sans points, ou la même question en correction « question par question »
   const k0 = lignesQ.findIndex(L => nombre(c.points[L.q.q]) === null);
-  activer(k0 < 0 ? 0 : k0, true);
-  document.getElementById("autoPts").checked = etat.autoPts !== false;
-  majInfoBareme();
+  if (etat.parQuestion && qPrecedente !== null && qPrecedente < lignesQ.length) activer(qPrecedente, true);
+  else activer(k0 < 0 ? 0 : k0, true);
+  majInfoBareme(); majRevoir(); majElements();
   document.getElementById("note").value = vide(c.note);
   document.getElementById("appreciation").value = c.appreciation || "";
   calculer(true);
   majProgression();
 }
-function aller(d) { ouvrir(courante + d); }
+function aller(d) { allerA(courante + d); }
+let qPrecedente = null;
+function modeParQuestion(oui) {
+  etat.parQuestion = !!oui;
+  document.getElementById("parQuestion").checked = etat.parQuestion;
+  sauver(); majInfoQ();
+}
+function questionsOubliees() {
+  // questions sans points sur une copie commencée (au moins une question déjà notée)
+  if (!BAR().length || etat.parQuestion || document.body.classList.contains("clos")) return [];
+  const c = etat.copies[EXAM.copies[courante].num];
+  const vides = lignesQ.map((L, k) => k).filter(k => sansPoints(k));
+  return vides.length && vides.length < lignesQ.length ? vides : [];
+}
+let copieVisee = null;
+function allerA(i) {
+  if (i < 0 || i > EXAM.copies.length - 1 || i === courante) { document.getElementById("choixCopie").value = courante; return; }
+  const oubli = questionsOubliees();
+  if (oubli.length) {
+    copieVisee = i;
+    document.getElementById("listeOubli").innerHTML = oubli.map(k =>
+      `<li><b>${codeQ(lignesQ[k].q, k)}</b> — ${(t => t.length > 70 ? t.slice(0, 68) + "…" : t)(lignesQ[k].q.label.replace(/^\s*Q?\s*\d+[.)]?\s*/i, ""))}</li>`).join("");
+    document.getElementById("boiteOubli").style.display = "flex";
+    document.getElementById("choixCopie").value = courante;
+    return;
+  }
+  fermerPicker(); qPrecedente = qActive; ouvrir(i);
+}
+function fermerOubli(passer) {
+  document.getElementById("boiteOubli").style.display = "none";
+  if (document.getElementById("oubliParQuestion").checked) { modeParQuestion(true); passer = true; }
+  if (passer && copieVisee !== null) { fermerPicker(); qPrecedente = qActive; ouvrir(copieVisee); }
+  else { const o = questionsOubliees(); if (o.length) activer(o[0]); }
+  copieVisee = null;
+}
+function vuListe() { document.getElementById("bulleListe").style.display = "none"; if (!etat.vuListe) { etat.vuListe = true; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} } }
+function basculerBareme(init) {
+  if (!init) etat.baremeEntier = !etat.baremeEntier;
+  document.body.classList.toggle("barEntier", !!etat.baremeEntier);
+  document.getElementById("btnBarEntier").textContent = etat.baremeEntier ? "↔ Questions abrégées" : "↕ Questions en entier";
+  document.querySelectorAll(".q .lib").forEach(l => l.title = etat.baremeEntier ? "" : l.textContent);
+  if (!init) sauver();
+}
 
 /* ---------- saisie rapide des points ---------- */
 let lignesQ = [], qActive = 0;
 function valeursChips(m) {
   if (m == null || m <= 0) return [];
-  const pas = m <= 4 ? 0.5 : (m <= 10 ? 1 : null), v = [];
+  const pas = m <= 10 ? 0.5 : (m <= 20 ? 1 : null), v = [];
   if (pas) { for (let x = 0; x <= m + 1e-9; x += pas) v.push(+x.toFixed(2)); if (v[v.length - 1] !== m) v.push(m); }
   else [0, 0.25, 0.5, 0.75, 1].forEach(f => v.push(Math.round(m * f * 2) / 2));
   return [...new Set(v)];
@@ -291,19 +714,42 @@ function construireChips(k) {
     bt.onclick = e => { e.stopPropagation(); donnerPoints(k, v, true); };
     L.ch.append(bt);
   });
+  if (maxDe(L.q) != null && L.q.q !== "G") {
+    const nr = document.createElement("button"); nr.type = "button"; nr.textContent = "NR (0)"; nr.className = "nr";
+    nr.title = "Pas de réponse : 0 point, distingué d'une réponse fausse";
+    nr.onclick = e => { e.stopPropagation(); donnerPoints(k, 0, true, true); };
+    L.ch.append(nr);
+  }
   majChips(k);
 }
 function majChips(k) {
   const L = lignesQ[k]; if (!L) return;
-  const c = etat.copies[EXAM.copies[courante].num], v = nombre(c.points[L.q.q]);
-  L.ch.querySelectorAll("button").forEach(bt => bt.classList.toggle("choisi", v !== null && +bt.dataset.v === v));
+  const c = etat.copies[EXAM.copies[courante].num], v = nombre(c.points[L.q.q]), nr = !!(c.nr && c.nr[L.q.q]);
+  L.ch.querySelectorAll("button").forEach(bt => bt.classList.toggle("choisi",
+    bt.classList.contains("nr") ? nr : (!nr && v !== null && +bt.dataset.v === v)));
 }
 function activer(k, sansDefiler) {
   if (!lignesQ.length) return;
   qActive = Math.max(0, Math.min(lignesQ.length - 1, k));
   lignesQ.forEach((L, i) => L.l.classList.toggle("active", i === qActive));
   if (!sansDefiler) lignesQ[qActive].l.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  majInfoQ();
+  majInfoQ(); majCadre(!sansDefiler); majElements(); allerQuestionCorrige();
+}
+function zonesCopie() { const z = EXAM.copies[courante].zones; return z && typeof z === "object" ? z : null; }
+function regroupee() { return EXAM.disposition === "regroupee"; }   // énoncés regroupés, réponses à la suite
+function majCadre(defiler) {          // la question en cours est encadrée aussi sur la copie
+  document.querySelectorAll(".cadreQ").forEach(x => x.remove());
+  const z = zonesCopie(), L = lignesQ[qActive]; if (!z || !L || !z[L.q.q]) return;
+  const pages = document.querySelectorAll("#pages .page");
+  let premier = null;
+  z[L.q.q].forEach(([p, y0, y1]) => {
+    if (!pages[p]) return;
+    const d = document.createElement("div"); d.className = "cadreQ";
+    d.style.top = (y0 * 100) + "%"; d.style.height = ((y1 - y0) * 100) + "%";
+    if (!premier) { const t = document.createElement("span"); t.textContent = codeQ(L.q, qActive) || "Question en cours"; d.append(t); premier = d; }
+    pages[p].append(d);
+  });
+  if (defiler && premier) premier.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 function majInfoQ() {
   const d = document.getElementById("infoQ"), L = lignesQ[qActive];
@@ -311,16 +757,173 @@ function majInfoQ() {
   d.style.display = "";
   const m = maxDe(L.q), lib = L.q.label.length > 45 ? L.q.label.slice(0, 45) + "…" : L.q.label;
   d.innerHTML = `Question en cours : <b>${lib}</b><br>` + (m == null ? "Indiquez d'abord le nombre de points de cette question."
-    : (etat.autoPts !== false ? `✓ sur la copie = <b>${String(m).replace(".", ",")} pt</b> · ✗ = <b>0</b> · ou touchez une valeur ci-dessous`
-                              : "Touchez une valeur ci-dessous pour noter la question."));
+    : "Outil <b>🔢 Points</b> : touchez la copie à côté de la réponse pour y inscrire les points, ou touchez une valeur ci-dessous.");
 }
-function donnerPoints(k, v, suivante) {
+function donnerPoints(k, v, suivante, nr) {
   const L = lignesQ[k]; if (!L) return;
   const c = etat.copies[EXAM.copies[courante].num];
   c.points[L.q.q] = v === null ? "" : String(v);
+  c.nr = c.nr || {}; if (nr && v === 0) c.nr[L.q.q] = true; else delete c.nr[L.q.q];
   L.inp.value = v === null ? "" : String(v).replace(".", ",");
+  majNoteInscrite(L.q, v, nr && v === 0);
+  if (v !== null) retirerRevoir(L.q.q);
+  majAnnotManque(L.q.q);
   calculer(); majChips(k);
-  if (suivante && k === qActive && k < lignesQ.length - 1) activer(k + 1);
+  if (suivante && k === qActive && !etat.parQuestion) {   // question suivante encore sans points
+    let n = -1;
+    for (let i = 1; i < lignesQ.length && n < 0; i++) { const j = (k + i) % lignesQ.length; if (sansPoints(j)) n = j; }
+    if (n >= 0) activer(n);
+  }
+}
+function codeQ(q, k) {
+  if (q.q === "G") return "";
+  const mm = q.label.match(/^\s*(Q?\s*\d+(?:[.,]\d+)?[a-z]?)/i);
+  return mm ? mm[1].replace(/\s+/g, "").replace(/^(\d)/, "Q$1") : "Q" + ((k != null ? k : lignesQ.findIndex(L => L.q === q)) + 1);
+}
+function texteNote(q, v, nr) {
+  const m = maxDe(q) != null ? maxDe(q) : (q.q === "G" ? 20 : null), f = x => String(x).replace(".", ",");
+  const code = codeQ(q);
+  return `${code ? code + " : " : ""}${f(v)}${m != null ? " / " + f(m) : ""}${nr ? " (pas de réponse)" : ""}`;
+}
+function sansPoints(k) { return nombre(etat.copies[EXAM.copies[courante].num].points[lignesQ[k].q.q]) === null; }
+function devinerQuestion(p, y) {
+  // questions repérées sur la copie : celle dont la zone contient l'endroit touché
+  const z = zonesCopie();
+  if (z) {
+    const k = lignesQ.findIndex(L => (z[L.q.q] || []).some(([pp, y0, y1]) => pp === p && y >= y0 && y <= y1));
+    if (k >= 0) return k;
+  }
+  // sinon : d'après les notes déjà inscrites au-dessus et en dessous de l'endroit touché
+  const c = etat.copies[EXAM.copies[courante].num], ici = p + y;
+  let apres = -1, avant = lignesQ.length;
+  Object.keys(c.annotations).forEach(pp => (c.annotations[pp] || []).forEach(a => {
+    if (!a.pts) return;
+    const k = lignesQ.findIndex(L => L.q.q === a.q); if (k < 0) return;
+    const pos = +pp + a.y;
+    if (pos < ici) apres = Math.max(apres, k); else avant = Math.min(avant, k);
+  }));
+  for (let k = apres + 1; k < avant; k++) if (sansPoints(k)) return k;
+  if (apres + 1 < lignesQ.length && apres + 1 < avant) return apres + 1;
+  return qActive;
+}
+function majNoteInscrite(q, v, nr) {           // la note écrite sur la copie suit la valeur du barème
+  const c = etat.copies[EXAM.copies[courante].num];
+  Object.keys(c.annotations).forEach(p => {
+    const l = c.annotations[p], k = l.findIndex(a => a.pts && a.q === q.q);
+    if (k < 0) return;
+    if (v === null) l.splice(k, 1); else { l[k].v = v; l[k].s = texteNote(q, v, nr); }
+    const cv = document.querySelectorAll(".page canvas")[p]; if (cv) dessiner(cv, +p);
+  });
+}
+function fermerPicker() { document.querySelectorAll(".picker").forEach(x => x.remove()); }
+function ouvrirPicker(cv, p, x, y, ancienne) {
+  fermerPicker();
+  if (!lignesQ.length) return;
+  if (ancienne) { x = ancienne.x; y = ancienne.y; }
+  const kA = ancienne ? lignesQ.findIndex(L => L.q.q === ancienne.q) : -1;
+  // sujet à énoncés regroupés : l'élève peut répondre dans le désordre, on demande la question
+  let qChoisie = kA >= 0 || !regroupee() || lignesQ.length < 2;
+  if (qChoisie) activer(kA >= 0 ? kA : devinerQuestion(p, y), true);
+  const page = cv.parentElement, d = document.createElement("div"); d.className = "picker";
+  const W = page.clientWidth;
+  d.style.left = Math.max(4, Math.min(W - 306, x * W - 150)) + "px";
+  d.style.top = (y * page.clientHeight + 14) + "px";
+  d.onclick = e => e.stopPropagation(); d.onpointerdown = e => e.stopPropagation();
+  const remplir = () => {
+    const L = lignesQ[qActive], m = maxDe(L.q) != null ? maxDe(L.q) : (L.q.q === "G" ? 20 : null);
+    d.innerHTML = "";
+    const t = document.createElement("div"); t.className = "tete";
+    const lib = document.createElement("span"); lib.textContent = L.q.label + (m != null ? "  / " + String(m).replace(".", ",") : "");
+    lib.title = L.q.label;
+    const fer = document.createElement("button"); fer.textContent = "✕"; fer.title = "Fermer";
+    fer.onclick = fermerPicker;
+    t.append(lib, fer); d.append(t);
+    if (ancienne) {
+      const info = document.createElement("div"); info.className = "aide"; info.style.margin = "0 0 4px";
+      info.textContent = "Modifier cette note : choisissez la bonne question et la valeur.";
+      const sup = document.createElement("button"); sup.type = "button"; sup.textContent = "🗑 Retirer cette note";
+      sup.style.cssText = "margin-left:6px;color:#C0392B;border:1px solid #f0b7b7;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer";
+      sup.onclick = () => { retirerAncienne(); fermerPicker(); };
+      info.append(sup); d.append(info);
+    }
+    if (lignesQ.length > 1) {             // choix de la question : celle proposée est entourée
+      const qs = document.createElement("div"); qs.className = "chips questions";
+      const aide = document.createElement("span"); aide.className = "aideQ";
+      aide.textContent = qChoisie ? "Question :" : "① Quelle question ?"; if (!qChoisie) aide.style.cssText = "font-weight:700;color:#C0392B";
+      qs.append(aide);
+      lignesQ.forEach((LL, k) => {
+        const bq = document.createElement("button"); bq.type = "button";
+        bq.textContent = codeQ(LL.q, k) + (sansPoints(k) ? "" : " ✔");
+        if (qChoisie && k === qActive) bq.className = "choisi";
+        bq.title = LL.q.label;
+        bq.onclick = () => { qChoisie = true; activer(k, true); remplir(); };
+        qs.append(bq);
+      });
+      d.append(qs);
+    }
+    const ch = document.createElement("div"); ch.className = "chips";
+    if (!qChoisie) { lib.textContent = "Quelle question l'élève a-t-il traitée ici ?"; d.append(ch); return; }
+    if (m == null) ch.textContent = "Indiquez d'abord le nombre de points de cette question (à droite).";
+    const poser = (v, nr) => {
+      const c = etat.copies[EXAM.copies[courante].num];
+      if (ancienne) retirerAncienne(true);
+      Object.keys(c.annotations).forEach(pp => {        // une seule note inscrite par question
+        const l = c.annotations[pp], k = l.findIndex(a => a.pts && a.q === L.q.q);
+        if (k >= 0) { l.splice(k, 1); const cc = document.querySelectorAll(".page canvas")[pp]; if (cc) dessiner(cc, +pp); }
+      });
+      ajouter(p, { t: "texte", pts: true, q: L.q.q, v, x: +x.toFixed(4), y: +y.toFixed(4), s: texteNote(L.q, v, nr) });
+      dessiner(cv, p);
+      fermerPicker();
+      donnerPoints(qActive, v, true, nr);
+    };
+    valeursChips(m).forEach(v => {
+      const bt = document.createElement("button"); bt.type = "button"; bt.textContent = String(v).replace(".", ",");
+      if (v === 0) bt.className = "zero";
+      bt.onclick = () => poser(v, false);
+      ch.append(bt);
+    });
+    if (m != null && L.q.q !== "G") {
+      const nr = document.createElement("button"); nr.type = "button"; nr.textContent = "NR (0)"; nr.className = "nr";
+      nr.title = "Pas de réponse : 0 point, distingué d'une réponse fausse";
+      nr.onclick = () => poser(0, true);
+      ch.append(nr);
+    }
+    d.append(ch);
+    const el = L.q.q !== "G" ? elementsDe(L.q.q) : [];
+    if (el.length) {
+      const mq = manquesDe(L.q.q), zone = document.createElement("div"); zone.className = "manques";
+      const tt = document.createElement("b"); tt.textContent = "Cochez ce qui manque : "; zone.append(tt);
+      el.forEach(term => {
+        const lb = document.createElement("label"), cb = document.createElement("input"); cb.type = "checkbox";
+        cb.checked = mq.indexOf(term) >= 0;
+        cb.onchange = () => basculerManque(L.q.q, term);
+        lb.append(cb, document.createTextNode(term)); zone.append(lb);
+      });
+      d.append(zone);
+    }
+  };
+  function retirerAncienne(garderQuestion) {   // enlève la note mal placée et ses points
+    if (!ancienne) return;
+    const l = annots(p), i = l.indexOf(ancienne); if (i >= 0) l.splice(i, 1);
+    const k = lignesQ.findIndex(L => L.q.q === ancienne.q), a = ancienne; ancienne = null;
+    if (k >= 0) { const q0 = qActive; donnerPoints(k, null); if (garderQuestion) activer(q0, true); }
+    dessiner(cv, p); sauver();
+    void a;
+  }
+  remplir();
+  page.append(d);
+}
+function noteSous(cv, p, x, y) {       // note de points (« Q3 : 1,5 / 3 ») sous le clic
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, l = annots(p);
+  if (!W || !H) return null;
+  ctx.save(); ctx.font = `bold ${Math.round(0.024 * W)}px Segoe UI, Arial`;
+  let t = null;
+  for (let k = l.length - 1; k >= 0 && !t; k--) {
+    const a = l[k]; if (!a.pts) continue;
+    const w = ctx.measureText(String(a.s)).width / W;
+    if (x >= a.x - 0.012 && x <= a.x + w + 0.012 && y >= a.y - 0.026 * W / H && y <= a.y + 0.008) t = a;
+  }
+  ctx.restore(); return t;
 }
 function pointsDuTampon(a) {          // un ✓ / ✗ effacé : on retire les points qu'il avait donnés
   if (!a || !a.q) return;
@@ -346,7 +949,12 @@ function calculer(sansEcraser) {
 }
 // barème en vigueur : celui de l'intervenant dès qu'il l'a modifié, sinon celui de la coordination
 function BAR() { return etat.baremePerso ? etat.baremePerso : EXAM.bareme; }
-function editerBareme() {
+function copiesCommencees() { return EXAM.copies.filter(cp => etatCopie(etat.copies[cp.num]) !== "vide"); }
+async function editerBareme() {
+  const n = copiesCommencees().length;
+  if (n && !(await avis(`Le barème vient de votre sujet.\n\n${n} copie(s) sont déjà corrigées ou commencées. Si vous modifiez le barème, `
+      + `elles passeront en ⚠ « à revoir », avec les questions concernées surlignées en orange, et la coordination en sera informée.`,
+      [["Annuler", false], ["Modifier le barème", true, "ok"]]))) return;
   const z = document.getElementById("lignesBareme"); z.innerHTML = "";
   BAR().forEach(q => ajouterLigneBareme(q.label, maxDe(q), q.q));
   if (!BAR().length) ["Question 1", "Question 2", "Question 3"].forEach(l => ajouterLigneBareme(l, null));
@@ -376,8 +984,39 @@ function fermerBareme(valider) {
     let id = l.dataset.q; if (!id) { do { n++; id = "p" + n; } while (pris.has(id)); pris.add(id); }
     res.push({ q: id, label: lab || ("Question " + (res.length + 1)), max: mx });
   });
+  // questions dont le nombre de points change, ajoutées ou supprimées
+  const avant = BAR(), changees = [];
+  res.forEach(r => { const a = avant.find(q => q.q === r.q); if (!a || maxDe(a) !== r.max) changees.push(r.q); });
+  if (avant.some(a => !res.find(r => r.q === a.q))) changees.push("*");
+  const commencees = copiesCommencees();
   etat.baremePerso = res;
+  if (changees.length) marquerRevoir(changees, commencees);
   recalculerToutes(); ouvrir(courante); sauver();
+}
+function marquerRevoir(ids, copies) {       // barème modifié : les copies déjà corrigées sont à revoir
+  (copies || copiesCommencees()).forEach(cp => {
+    const c = etat.copies[cp.num], l = c.aRevoir || [];
+    ids.forEach(id => { if (l.indexOf(id) < 0) l.push(id); });
+    c.aRevoir = l;
+  });
+  etat.baremeModifie = new Date().toISOString();
+  majRevoir(); sauver();
+}
+function retirerRevoir(id) {                // une nouvelle note sur la question la valide
+  const c = etat.copies[EXAM.copies[courante].num];
+  if (!c.aRevoir || c.aRevoir.indexOf(id) < 0) return;
+  c.aRevoir = c.aRevoir.filter(x => x !== id); majRevoir();
+}
+function copieVerifiee() { const c = etat.copies[EXAM.copies[courante].num]; c.aRevoir = []; majRevoir(); sauver(); }
+function majRevoir() {
+  const c = etat.copies[EXAM.copies[courante].num], l = c.aRevoir || [], b = document.getElementById("bandeauRevoir");
+  lignesQ.forEach(L => L.l.classList.toggle("arevoir", l.indexOf(L.q.q) >= 0));
+  if (!l.length) { b.style.display = "none"; majProgression(); return; }
+  b.style.display = "block";
+  b.innerHTML = "⚠ <b>Barème modifié</b> après la correction de cette copie : "
+    + (l.some(x => x !== "*") ? "vérifiez les questions en orange (leur redonner une note les valide)" : "une question a été retirée, la note a changé")
+    + '.<br><button type="button" onclick="copieVerifiee()">✔ J\'ai vérifié cette copie</button>';
+  majProgression();
 }
 function maxDe(q) { return q.max != null ? q.max : (etat.maxs[q.q] != null ? etat.maxs[q.q] : null); }
 function noteAuto(c) {
@@ -412,7 +1051,7 @@ function noteManuelle() {
 /* ---------- annotations ---------- */
 function outil(o) {
   if (o === "texte" && outilActif !== "texte") outilAvantTexte = outilActif === "gomme" ? "stylo" : outilActif;
-  outilActif = o;
+  outilActif = o; if (o !== "pts") fermerPicker();
   // seuls le stylo et le surligneur bloquent le défilement au doigt ; ✓ ✗ texte gomme = simple toucher
   document.body.classList.toggle("defile", !(o === "stylo" || o === "surligneur"));
   document.querySelectorAll("[data-outil]").forEach(b => b.classList.toggle("actif", b.dataset.outil === o));
@@ -432,7 +1071,7 @@ function dessiner(cv, p) {
       a.p.forEach((pt, k) => k ? ctx.lineTo(pt[0] * W, pt[1] * H) : ctx.moveTo(pt[0] * W, pt[1] * H));
       ctx.stroke(); ctx.restore();
     } else if (a.t === "texte") {
-      ctx.fillStyle = "#D0021B"; ctx.font = `${Math.round(0.019 * W)}px Segoe UI, Arial`;
+      ctx.fillStyle = "#D0021B"; ctx.font = `${a.pts ? "bold " : ""}${Math.round((a.pts ? 0.024 : 0.019) * W)}px Segoe UI, Arial`;
       String(a.s).split("\n").forEach((l, k) => ctx.fillText(l, a.x * W, a.y * H + k * 0.024 * W));
     } else if (a.t === "ok" || a.t === "ko") {
       ctx.save(); ctx.strokeStyle = a.t === "ok" ? "#1E8449" : "#D0021B"; ctx.lineWidth = 0.004 * W; ctx.lineCap = "round";
@@ -460,6 +1099,7 @@ function brancher(cv, p) {
       return;
     }
     const [x, y] = pos(cv, e);
+    if ((outilActif === "stylo" || outilActif === "surligneur") && (texteSous(cv, p, x, y) || noteSous(cv, p, x, y))) return;
     if (outilActif === "stylo" || outilActif === "surligneur") {
       cv.setPointerCapture(e.pointerId);
       enCours = { t: outilActif === "stylo" ? "trait" : "surligneur", p: [[+x.toFixed(4), +y.toFixed(4)]] };
@@ -467,20 +1107,28 @@ function brancher(cv, p) {
     }
   });
   cv.addEventListener("click", e => {          // un toucher bref (pas un glissement pour faire défiler)
-    if (["texte", "ok", "ko", "gomme"].indexOf(outilActif) < 0) return;
+    if (outilActif === "main" || document.body.classList.contains("clos")) return;
     const [x, y] = pos(cv, e);
+    if (outilActif !== "gomme") {               // un clic sur un commentaire ou une note les rouvre, quel que soit l'outil
+      const nt = noteSous(cv, p, x, y);
+      if (nt) { ouvrirPicker(cv, p, x, y, nt); return; }
+      const tx = texteSous(cv, p, x, y);
+      if (tx && outilActif !== "texte") { outilAvantTexte = outilActif; ouvrirTexte(cv, p, x, y, tx); return; }
+    }
+    if (["texte", "ok", "ko", "gomme", "pts"].indexOf(outilActif) < 0) return;
     if (outilActif === "texte") {
-      texteEnAttente = { cv, p, x: +x.toFixed(4), y: +y.toFixed(4) };
+      const ex = texteSous(cv, p, x, y);
+      texteEnAttente = { cv, p, x: +x.toFixed(4), y: +y.toFixed(4), edit: ex };
       const b = document.getElementById("boiteTexte"), z = document.getElementById("saisieTexte");
-      z.value = ""; b.style.display = "flex"; setTimeout(() => z.focus(), 50);
+      z.value = ex ? ex.s : ""; document.getElementById("garderCom").checked = false; afficherComTypes();
+      document.getElementById("titreTexte").textContent = ex ? "Modifier le commentaire" : "Commentaire";
+      document.getElementById("btnSupprTexte").style.display = ex ? "" : "none";
+      document.getElementById("btnOkTexte").textContent = ex ? "Enregistrer" : "Placer le commentaire";
+      b.style.display = "flex"; setTimeout(() => z.focus(), 50);
     } else if (outilActif === "ok" || outilActif === "ko") {
-      const a = { t: outilActif, x: +x.toFixed(4), y: +y.toFixed(4) };
-      const L = lignesQ[qActive], m = L ? maxDe(L.q) : null;
-      if (etat.autoPts !== false && BAR().length && L && m != null) {
-        a.q = L.q.q; a.v = outilActif === "ok" ? m : 0;
-        ajouter(p, a); dessiner(cv, p);
-        donnerPoints(qActive, a.v, true);
-      } else { ajouter(p, a); dessiner(cv, p); sauver(); }
+      ajouter(p, { t: outilActif, x: +x.toFixed(4), y: +y.toFixed(4) }); dessiner(cv, p); sauver();
+    } else if (outilActif === "pts") {
+      ouvrirPicker(cv, p, x, y);
     } else if (outilActif === "gomme") {
       const l = annots(p);
       for (let k = l.length - 1; k >= 0; k--) if (proche(l[k], x, y)) { pointsDuTampon(l.splice(k, 1)[0]); break; }
@@ -501,9 +1149,63 @@ function brancher(cv, p) {
   const fin = () => { glisse = null; if (enCours) { enCours = null; sauver(); } };
   cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
 }
+const COM_DEFAUT = ["Très bien", "Bien", "Incomplet", "Imprécis", "Hors sujet", "Justifiez votre réponse",
+                    "Revoir le cours", "Unité manquante", "Erreur de calcul", "Vocabulaire à préciser"];
+function comPerso() { try { return JSON.parse(localStorage.getItem("dtsimrt_commentaires") || "[]"); } catch (e) { return []; } }
+function afficherComTypes() {
+  const d = document.getElementById("comTypes"); d.innerHTML = "";
+  const perso = comPerso();
+  [...perso.map(t => [t, true]), ...COM_DEFAUT.filter(t => perso.indexOf(t) < 0).map(t => [t, false])].forEach(([t, mien]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.title = mien ? "Votre commentaire (✕ pour le retirer)" : "Placer ce commentaire";
+    b.onclick = () => { document.getElementById("saisieTexte").value = t; document.getElementById("garderCom").checked = false; fermerTexte(true); };
+    if (mien) {
+      const x = document.createElement("span"); x.className = "suppr"; x.textContent = "✕"; x.title = "Retirer de mes commentaires";
+      x.onclick = e => { e.stopPropagation(); try { localStorage.setItem("dtsimrt_commentaires", JSON.stringify(comPerso().filter(c => c !== t))); } catch (er) {} afficherComTypes(); };
+      b.append(x);
+    }
+    d.append(b);
+  });
+}
+function ouvrirTexte(cv, p, x, y, ex) {
+  texteEnAttente = { cv, p, x: +x.toFixed(4), y: +y.toFixed(4), edit: ex };
+  const b = document.getElementById("boiteTexte"), z = document.getElementById("saisieTexte");
+  z.value = ex ? ex.s : ""; document.getElementById("garderCom").checked = false; afficherComTypes();
+  document.getElementById("titreTexte").textContent = ex ? "Modifier le commentaire" : "Commentaire";
+  document.getElementById("btnSupprTexte").style.display = ex ? "" : "none";
+  document.getElementById("btnOkTexte").textContent = ex ? "Enregistrer" : "Placer le commentaire";
+  b.style.display = "flex"; setTimeout(() => z.focus(), 50);
+}
+function texteSous(cv, p, x, y) {     // commentaire (hors notes de points) sous le clic
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, l = annots(p);
+  if (!W || !H) return null;
+  ctx.save(); ctx.font = `${Math.round(0.019 * W)}px Segoe UI, Arial`;
+  let trouve = null;
+  for (let k = l.length - 1; k >= 0 && !trouve; k--) {
+    const a = l[k]; if (a.t !== "texte" || a.pts) continue;
+    const lignes = String(a.s).split("\n"), w = Math.max(...lignes.map(t => ctx.measureText(t).width)) / W;
+    const haut = a.y - 0.02 * W / H, bas = a.y + (lignes.length - 1) * 0.024 * W / H + 0.008;
+    if (x >= a.x - 0.012 && x <= a.x + w + 0.012 && y >= haut && y <= bas) trouve = a;
+  }
+  ctx.restore(); return trouve;
+}
 function fermerTexte(placer) {
   document.getElementById("boiteTexte").style.display = "none";
+  const tt = texteEnAttente;
+  if (tt && tt.edit) {                 // modification d'un commentaire existant
+    texteEnAttente = null;
+    const s2 = document.getElementById("saisieTexte").value.replace(/\s+$/, ""), l = annots(tt.p), k = l.indexOf(tt.edit);
+    if (placer && s2 && placer !== "suppr" && document.getElementById("garderCom").checked) {
+      try { const lc = comPerso().filter(c => c !== s2); lc.unshift(s2); localStorage.setItem("dtsimrt_commentaires", JSON.stringify(lc.slice(0, 30))); } catch (e) {}
+    }
+    if (k >= 0 && (placer === "suppr" || (placer && !s2))) l.splice(k, 1);
+    else if (k >= 0 && placer) tt.edit.s = s2;
+    dessiner(tt.cv, tt.p); sauver(); outil(outilAvantTexte === "texte" ? "stylo" : outilAvantTexte); return;
+  }
   const s = document.getElementById("saisieTexte").value.replace(/\s+$/, "");
+  if (placer && s && document.getElementById("garderCom").checked) {
+    try { const l = comPerso().filter(c => c !== s); l.unshift(s); localStorage.setItem("dtsimrt_commentaires", JSON.stringify(l.slice(0, 30))); } catch (e) {}
+  }
   const t = texteEnAttente; texteEnAttente = null;
   if (placer && s && t) { ajouter(t.p, { t: "texte", x: t.x, y: t.y, s }); dessiner(t.cv, t.p); sauver(); }
   outil(outilAvantTexte);          // on quitte l'outil Texte : un nouveau toucher ne rouvre pas la saisie
@@ -523,16 +1225,51 @@ function annuler() {
 }
 
 /* ---------- export / reprise ---------- */
+let arrondiResolu = null;
 function exporter() {
   sauver();
+  if (document.body.classList.contains("clos")) return;
+  const limites = EXAM.copies.map((c, i) => ({ c, i, n: nombre(etat.copies[c.num].note) }))
+                              .filter(x => x.n !== null && x.n >= 9.5 && x.n < 10);
+  if (limites.length) {
+    const l = document.getElementById("listeArrondi"); l.innerHTML = "";
+    limites.forEach(x => {
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="checkbox" checked data-num="${x.c.num}"> Copie ${x.i + 1} — n° ${x.c.num} : <b>${String(x.n).replace(".", ",")} / 20</b>`;
+      l.append(lab);
+    });
+    document.getElementById("boiteArrondi").style.display = "flex";
+    arrondiResolu = suite => { if (suite) exporterSuite(); };
+    return;
+  }
+  exporterSuite();
+}
+function fermerArrondi(arrondir) {
+  document.getElementById("boiteArrondi").style.display = "none";
+  if (arrondir === null) { arrondiResolu = null; return; }
+  if (arrondir) document.querySelectorAll("#listeArrondi input:checked").forEach(cb => {
+    const c = etat.copies[cb.dataset.num]; c.note = "10"; c.noteManuelle = true;
+  });
+  if (arrondir) { document.getElementById("note").value = vide(etat.copies[EXAM.copies[courante].num].note); sauver(); }
+  const f = arrondiResolu; arrondiResolu = null; if (f) f(true);
+}
+async function exporterSuite() {
   const reste = EXAM.copies.filter(c => !corrigee(etat.copies[c.num])).length;
-  if (reste && !confirm(`${reste} copie(s) n'ont pas encore de note.\nExporter quand même ? (vous pourrez exporter à nouveau plus tard)`)) return;
-  if (!etat.correcteur) etat.correcteur = EXAM.intervenant || prompt("Votre nom (correcteur) :") || "";
-  const sortie = { type: "correction_dts_imrt", version: 1, id: EXAM.id, titre: EXAM.titre,
-                   correcteur: etat.correcteur, exporte_le: new Date().toISOString(), bareme: BAR().map(q => Object.assign({}, q, { max: maxDe(q) })),
-                   intervenant: EXAM.intervenant || "", epreuve: EXAM.epreuve || "", parties: EXAM.parties || [],
-                   ue: EXAM.ue || "", ue_id: EXAM.ue_id || null, session: EXAM.session || null,
-                   copies: etat.copies };
+  const verbe = EXAM.enLigne ? "Envoyer" : "Exporter";
+  if (!CORRIGE) {
+    const r = await avis("📖 Vous n'avez pas joint votre corrigé.\n\nC'est conseillé : la coordination le conserve pour les années suivantes et pour les rattrapages.",
+                         [["Joindre mon corrigé", "joindre", "ok"], [verbe + " sans corrigé", true]]);
+    if (r === "joindre") { basculerCorrige(true); document.getElementById("fichierCorrige").click(); return; }
+    if (!r) return;
+  } else if (EXAM.enLigne && !CORRIGE.transmis) await transmettreCorrige();
+  if (reste && !(await avis(`${reste} copie(s) n'ont pas encore de note.\n\n${verbe} quand même ? Vous pourrez recommencer plus tard.`,
+                            [["Revenir à la correction", false], [verbe + " quand même", true, "ok"]]))) return;
+  const arevoir = EXAM.copies.filter(c => (etat.copies[c.num].aRevoir || []).length).length;
+  if (arevoir && !(await avis(`⚠ ${arevoir} copie(s) sont encore « à revoir » depuis la modification du barème.\n\n${verbe} quand même ?`,
+                              [["Revenir à la correction", false], [verbe + " quand même", true, "ok"]]))) return;
+  if (!etat.correcteur) etat.correcteur = EXAM.intervenant || "";
+  const sortie = sortieRetour();
+  if (!EXAM.enLigne && CORRIGE) sortie.corrige = { nom: CORRIGE.nom, type: CORRIGE.type, data: CORRIGE.data, le: CORRIGE.le };
   const blob = new Blob([JSON.stringify(sortie)], { type: "application/json" });
   const nomF = `RETOUR_${EXAM.id}.json`;
   if (EXAM.enLigne) {
@@ -540,11 +1277,16 @@ function exporter() {
     rpc("correction_envoyer", { p_jeton: JETON, p_retour: sortie }).then(t => {
       const d = new Date(t).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
       document.getElementById("etatEnvoi").textContent = "✔ Correction envoyée à la coordination le " + d;
-      alert("Merci ! Votre correction a bien été transmise à la coordination (" + d + ").\n\nVous pouvez encore la modifier et l'envoyer à nouveau : c'est le dernier envoi qui compte.");
+      brouillonModifie = false;
+      avis("✔ Merci ! Votre correction a bien été transmise à la coordination (" + d + ").\n\n"
+            + "Vous pouvez encore la modifier et l'envoyer à nouveau" + (EXAM.fin ? " jusqu'au " + dateFr(EXAM.fin) : "")
+            + " : c'est le dernier envoi qui compte.\nAttention : dès que la coordination aura enregistré les notes, la correction sera close et ne pourra plus être modifiée.");
     }).catch(err => {
-      alert("L'envoi n'a pas abouti (connexion Internet ?).\nVotre travail est conservé sur cet appareil : réessayez dans un moment.\n\nEn secours, un fichier va être enregistré : vous pourrez l'envoyer par mail à la coordination.");
+      const m = String(err && err.message || "");
+      if (/CLOTURE|DELAI/.test(m)) { verrouiller(/CLOTURE/.test(m) ? "cloture" : "delai"); avis(document.getElementById("bandeauClos").textContent); return; }
+      avis("L'envoi n'a pas abouti (connexion Internet ?).\nVotre travail est conservé sur cet appareil : réessayez dans un moment.\n\nEn secours, un fichier va être enregistré : vous pourrez l'envoyer par mail à la coordination.");
       telecharger(blob, nomF);
-    }).finally(() => { b.disabled = false; b.textContent = "📤 Terminer et envoyer"; });
+    }).finally(() => { if (!document.body.classList.contains("clos")) { b.disabled = false; b.textContent = "📤 Terminer et envoyer"; } });
     return;
   }
   // tablette / téléphone : feuille de partage (Mail, Gmail…) quand l'appareil la propose
@@ -552,7 +1294,7 @@ function exporter() {
     const f = new File([blob], nomF, { type: "application/json" });
     if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) {
       navigator.share({ files: [f], title: nomF, text: "Retour de correction — " + EXAM.titre })
-        .then(() => alert("Merci ! Vérifiez que le mail est bien parti vers la coordination."))
+        .then(() => avis("Merci ! Vérifiez que le mail est bien parti vers la coordination."))
         .catch(err => { if (!err || err.name !== "AbortError") telecharger(blob, nomF); else telecharger(blob, nomF); });
       return;
     }
@@ -564,7 +1306,7 @@ function telecharger(blob, nomF) {
   a.href = URL.createObjectURL(blob);
   a.download = nomF;
   document.body.append(a); a.click(); a.remove();
-  setTimeout(() => alert("Fichier « " + nomF + " » enregistré dans vos Téléchargements (sur iPad : application « Fichiers » › Téléchargements).\n\nIl ne vous reste qu'à l'envoyer par mail à la coordination. Merci !"), 300);
+  setTimeout(() => avis("Fichier « " + nomF + " » enregistré dans vos Téléchargements (sur iPad : application « Fichiers » › Téléchargements).\n\nIl ne vous reste qu'à l'envoyer par mail à la coordination. Merci !"), 300);
 }
 function reprendre(f) {
   if (!f) return;
@@ -572,13 +1314,13 @@ function reprendre(f) {
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
-      if (d.id !== EXAM.id) return alert("Ce fichier correspond à une autre correction.");
+      if (d.id !== EXAM.id) return avis("Ce fichier correspond à une autre correction.");
       etat.correcteur = d.correcteur || etat.correcteur;
       Object.assign(etat.copies, d.copies || {});
       (d.bareme || []).forEach(q => { if (q.max != null) etat.maxs[q.q] = q.max; });
       if ((d.bareme || []).length) etat.baremePerso = d.bareme;
-      ouvrir(courante); sauver(); alert("Correction reprise.");
-    } catch (e) { alert("Fichier illisible."); }
+      ouvrir(courante); sauver(); avis("Correction reprise.");
+    } catch (e) { avis("Fichier illisible."); }
   };
   r.readAsText(f);
 }
@@ -638,14 +1380,38 @@ async function chargerEnLigne() {
       catch (e) { msg.style.color = "#C0392B"; msg.textContent = "Le chargement a été interrompu. Rechargez la page pour reprendre."; return; }
       try { await idb("readwrite", s => s.put(pages, cle)); } catch (e) {}
     }
-    copies.push({ num, pages });
+    copies.push({ num, pages, zones: (m.zones || {})[num] || null });
   }
-  RETOUR_SERVEUR = info.retour;
+  // le plus récent entre le dernier envoi et la dernière sauvegarde automatique
+  const br = info.brouillon_le && (!info.retour_le || new Date(info.brouillon_le) > new Date(info.retour_le));
+  RETOUR_SERVEUR = br ? info.brouillon : info.retour;
+  CORRIGE_SERVEUR = info.corrige || null;
+  if (RETOUR_SERVEUR) RETOUR_SERVEUR._le = br ? info.brouillon_le : info.retour_le;
   lancerAvec({ id: m.id, titre: info.titre, intervenant: info.intervenant, bareme: m.bareme || [],
                epreuve: m.epreuve || "", parties: m.parties || [], copies, enLigne: true,
-               ue: m.ue || "", ue_id: m.ue_id || null, session: m.session || null });
+               fin: info.fin_correction || null, cloture: info.cloture_le || null,
+               ue: m.ue || "", ue_id: m.ue_id || null, session: m.session || null,
+               disposition: (m.zones || {})._disposition || "" });
   if (info.retour_le) document.getElementById("etatEnvoi").textContent =
     "Dernier envoi à la coordination : " + new Date(info.retour_le).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+}
+function dateFr(t) { return new Date(t).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }); }
+function verrouiller(motif) {
+  document.body.classList.add("clos"); fermerPicker(); outil("main");
+  const b = document.getElementById("bandeauClos"); b.style.display = "block";
+  b.textContent = motif === "cloture"
+    ? "🔒 Correction close : la coordination a enregistré les notes de cette épreuve. Vous pouvez consulter vos copies, mais plus les modifier ni les renvoyer."
+    : "🔒 La date de fin de correction (" + dateFr(EXAM.fin) + ") est dépassée : la correction ne peut plus être envoyée. Contactez la coordination si besoin.";
+  const e = document.getElementById("btnExport"); e.disabled = true; e.textContent = "🔒 Correction close";
+}
+function majEcheance() {
+  const e = document.getElementById("echeance");
+  if (!EXAM.fin) return;
+  const j = Math.ceil((new Date(EXAM.fin) - new Date()) / 86400000);
+  e.style.display = ""; e.classList.toggle("urgent", j <= 2);
+  e.textContent = "📅 À rendre au plus tard le " + dateFr(EXAM.fin) + (j >= 0 && j <= 7 ? ` (J-${j})` : "");
+  if (EXAM.cloture) verrouiller("cloture");
+  else if (EXAM.enLigne && new Date(EXAM.fin) < new Date()) verrouiller("delai");
 }
 function lancerAvec(d) {
   EXAM = d; CLE = "correction_" + EXAM.id;
@@ -664,8 +1430,18 @@ function lancerAvec(d) {
 }
 function demarrer() {
 charger();
+chargerCorrige();
+if (EXAM.enLigne) {
+  setInterval(envoyerBrouillon, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyerBrouillon(); });
+  document.getElementById("etatNuage").textContent = "☁ Votre travail est aussi sauvegardé en ligne, automatiquement, chaque minute.";
+}
+setTimeout(() => { document.getElementById("parQuestion").checked = !!etat.parQuestion; basculerBareme(true); majEcheance(); if (!etat.vuListe) document.getElementById("bulleListe").style.display = ""; }, 0);
 largeur = Math.max(400, Math.min(820, (document.getElementById("pages").clientWidth || 840) - 24));
-if (!matchMedia("(pointer: coarse)").matches) document.querySelectorAll(".tactile").forEach(e => e.style.display = "none");
+if (!matchMedia("(pointer: coarse)").matches) {     // ordinateur : la molette suffit
+  document.querySelectorAll(".tactile").forEach(e => e.style.display = "none");
+  const bm = document.querySelector('[data-outil="main"]'); if (bm) bm.style.display = "none";
+}
 const sel = document.getElementById("choixCopie");
 EXAM.copies.forEach((c, i) => { const o = document.createElement("option"); o.value = i; sel.append(o); });
 document.getElementById("nomCorrecteur").value = etat.correcteur || EXAM.intervenant || "";
